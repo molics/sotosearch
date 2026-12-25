@@ -56,11 +56,6 @@
         }
       }
 
-      if (res.length === 0) {
-        window.location.href = "https://duckduckgo.com" + encodeURIComponent(textoOriginal);
-        return;
-      }
-
       res.sort(function(a, b) { return b.pts - a.pts; });
       if (res.length > 256) res.length = 256;
 
@@ -74,7 +69,7 @@
         html += '</div>';
       }
 
-      document.getElementById('resultados').innerHTML = html;
+      document.getElementById('resultados').innerHTML = html || "<p style='color:#666;'>No se encontraron resultados.</p>";
     }
   </script>
 

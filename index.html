@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; padding:12px; background:#ffffff; color:#222222; font-family:sans-serif; font-size:13px; text-align:center; }
+    img { display:block; margin:10px auto; max-width:220px; }
+    input { width:70%; padding:6px; font-size:13px; border:1px solid #cccccc; background:#ffffff; color:#000000; }
+    button { padding:6px 12px; font-size:13px; background:#f2f2f2; color:#222222; border:1px solid #cccccc; }
+    #resultados { margin-top:15px; text-align:center; }
+    .item { border-bottom:1px solid #eeeeee; padding:8px 0; }
+    .tit { color:#1a0dab; font-weight:bold; font-size:14px; text-decoration:underline; display:block; }
+    .sub { color:#006621; font-size:12px; }
+    .desc { color:#545454; font-size:11px; }
+  </style>
+ <title>sotosearch</title>
+</head>
+<body>
+  <br>
+  <img src="log.jpg" alt="Logo">
+  <input type="text" id="caja" placeholder="Buscar...">
+  <button onclick="buscar()">Buscar</button>
+  <div id="resultados"></div>
+	
+  <script>
+    var titulos = [
+      "Google",
+      "YouTube",
+      "Wikipedia",
+      "FrogFind",
+      "Opera Mini",
+      "Archive",
+      "68k News",
+      "Lite CNN"
+    ];
+    var subtitulos = [
+      "Buscador web mundial",
+      "Videos y musica online",
+      "Enciclopedia libre",
+      "Buscador para navegadores antiguos",
+      "Navegador rapido para BlackBerry",
+      "Biblioteca de juegos y software",
+      "Noticias ligeras en texto",
+      "Noticias internacionales"
+    ];
+    var descripciones = [
+      "Busca paginas de internet imagenes y respuestas rapidas en la red",
+      "Mira videos canales de juegos tutoriales y escucha musica",
+      "Informacion articulos historia ciencia y biografias de todo el mundo",
+      "Convierte paginas modernas a texto simple compatible con OS 7",
+      "Descarga el navegador alternativo para entrar a sitios con HTTPS",
+      "Descarga aplicaciones juegos java y archivos clasicos gratis",
+      "Lee las noticias del dia sin imagenes pesadas ni anuncios",
+      "Titulares de ultima hora en formato de texto ultra rapido"
+    ];
+    var links = [
+      "http://google.com",
+      "http://youtube.com",
+      "http://wikipedia.org",
+      "http://frogfind.com",
+      "http://opera.com",
+      "http://archive.org",
+      "http://68k.news",
+      "http://cnn.com"
+    ];
+
+    function contar(texto, pal) {
+      var arr = texto.toLowerCase().split(" ");
+      var c = 0;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] === pal) c++;
+      }
+      return c;
+    }
+
+    function buscar() {
+      var q = document.getElementById('caja').value.toLowerCase().split(" ");
+      var res = [];
+
+      for (var i = 0; i < titulos.length; i++) {
+        var pts = 0;
+        for (var p = 0; p < q.length; p++) {
+          if (q[p] === "") continue;
+          pts += contar(titulos[i], q[p]) * 100;
+          pts += contar(subtitulos[i], q[p]) * 10;
+          pts += contar(descripciones[i], q[p]) * 1;
+        }
+        if (pts > 0) res.push({ idx: i, pts: pts });
+      }
+
+      res.sort(function(a, b) { return b.pts - a.pts; });
+      if (res.length > 256) res.length = 256;
+
+      var html = "";
+      for (var j = 0; j < res.length; j++) {
+        var k = res[j].idx;
+        html += '<div class="item">';
+        html += '<a class="tit" href="' + links[k] + '">' + titulos[k] + '</a>';
+        html += '<div class="sub">' + subtitulos[k] + '</div>';
+        html += '<div class="desc">' + descripciones[k] + '</div>';
+        html += '</div>';
+      }
+
+      document.getElementById('resultados').innerHTML = html || "Sin resultados.";
+    }
+  </script>
+
+</body>
+</html>
